@@ -1,3 +1,4 @@
+# DAY 9
 # MySQL connection
 import mysql.connector
 from mysql.connector import Error

@@ -1,3 +1,4 @@
+# DAY 9
 '''
 import csv
 import mysql.connector
@@ -89,8 +90,7 @@ VALUES (%s, %s, %s, %s, %s, %s)"""
         myresult = cursor.fetchall()
         for data in myresult:
             print(data)  '''
-
-        query = """ CREATE TABLE """     
+  
 
 except Error as e:
     print(f"Error occurred: {e}")
