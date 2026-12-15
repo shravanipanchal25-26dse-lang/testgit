@@ -1,0 +1,146 @@
+<!-- 
+#Basic
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            h1{
+                color: blue;
+            }
+            .note{
+                color: green;
+            }
+            #special{
+                color: red;
+            }
+            * {
+                font-family: 'Times New Roman', Times, serif;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> H1 tag</h1>
+        <p class="note">
+            This is a class selector example
+        </p>
+        <p id="special">
+            This is an ID selector example
+        </p>
+    </body>
+</html>
+
+
+#Box Model
+<!DOCTYPE html>
+    <html>
+        <head>
+            <style>
+            .box{
+            width:200px;
+            padding: 20px;
+            border:5px solid black;
+            margin:30px;
+            background-color: lightblue;
+            }
+
+            </style>
+        </head>
+        <body>
+
+            <div class="box">
+            Box Model Example
+            </div>
+        </body>
+    </html>
+
+#orange box
+<!DOCTYPE html>
+    <html>
+        <head>
+            <style>
+            
+            .container{
+            display:flex;
+            gap:10px;
+            }
+
+            .item{
+            background-color:orange;
+            padding:20px;
+            }
+
+            </style>
+        </head>
+        <body>
+
+            <div class="container">
+                <div class="item">Box 1</div>
+                <div class="item">Box 2</div>
+                <div class="item">Box 3</div>
+        </body>
+    </html>
+
+#green box
+<!DOCTYPE html>
+    <html>
+        <head>
+            <style>
+            
+            .container{
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            }
+
+            .item{
+            background-color: lightgreen;
+            padding: 20px;
+            }
+
+            </style>
+        </head>
+        <body>
+
+            <div class="container">
+                <div class="item"> 1</div>
+                <div class="item"> 2</div>
+                <div class="item"> 3</div>
+                <div class="item"> 4</div>
+                <div class="item"> 5</div>
+                <div class="item"> 6</div>
+        </body>
+    </html>
+-->
+<!DOCTYPE html>
+    <html>
+        <head>
+            <style>
+            .container{
+            display: flex;
+            gap: 10px;
+            }
+            
+            .box {
+            flex:1;
+            background-color:skyblue;
+            padding : 20px;
+            }
+
+            /* Mobile View */
+            @media (max-width: 768px) {
+                container{
+                flex-direction: column;
+                }
+            }
+            </style>
+        </head>
+    <body>
+
+    <div class="container">
+    <div class="box">Menu</div>
+    <div class="box">Content</div>
+    <div class="box">Sidebar</div>
+    </div>
+
+    </body>
+    </html>
