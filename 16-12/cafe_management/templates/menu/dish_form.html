@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="form-wrap">
+    <a class="back-link" href="{% url 'menu_list' %}">← Back to menu</a>
+    <div class="form-card">
+        <p class="eyebrow">MENU MANAGEMENT</p>
+        <h1>{{ page_title }}</h1>
+        <p class="muted">Enter the dish details below.</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group {% if field.name == 'is_available' %}checkbox-group{% endif %}">
+                    {% if field.name == 'is_available' %}
+                        {{ field }} <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {% else %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+            {% if form.non_field_errors %}<div class="error">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="form-buttons">
+                <button class="btn btn-primary" type="submit">Save dish</button>
+                <a class="btn btn-light" href="{% url 'menu_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

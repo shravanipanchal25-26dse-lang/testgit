@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Delete dish{% endblock %}
+{% block content %}
+<div class="form-wrap">
+    <div class="form-card">
+        <p class="eyebrow">CONFIRM ACTION</p>
+        <h1>Delete dish?</h1>
+        <p>Are you sure you want to remove <strong>{{ dish.name }}</strong> from the menu? This action cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-buttons">
+                <button class="btn btn-danger" type="submit">Yes, delete dish</button>
+                <a class="btn btn-light" href="{% url 'menu_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Cafe Menu{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">MENU MANAGEMENT</p>
+        <h1>Your cafe menu</h1>
+        <p class="muted">Add dishes, update prices and keep your menu organised.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'dish_create' %}">+ Add dish</a>
+</section>
+
+<section class="stats">
+    <div class="stat-card"><span>Total dishes</span><strong>{{ total_count }}</strong></div>
+    <div class="stat-card"><span>Showing results</span><strong>{{ dishes|length }}</strong></div>
+</section>
+
+<form method="get" class="filter-panel">
+    <div class="search-field">
+        <label for="q">Search dishes</label>
+        <input id="q" type="search" name="q" value="{{ query }}" placeholder="Search by dish name or description">
+    </div>
+    <div>
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="">All categories</option>
+            <option value="VEG" {% if selected_category == "VEG" %}selected{% endif %}>Veg</option>
+            <option value="NON_VEG" {% if selected_category == "NON_VEG" %}selected{% endif %}>Non-Veg</option>
+        </select>
+    </div>
+    <div>
+        <label for="availability">Availability</label>
+        <select id="availability" name="availability">
+            <option value="">All</option>
+            <option value="available" {% if selected_availability == "available" %}selected{% endif %}>Available</option>
+            <option value="unavailable" {% if selected_availability == "unavailable" %}selected{% endif %}>Unavailable</option>
+        </select>
+    </div>
+    <div class="filter-actions">
+        <button class="btn btn-dark" type="submit">Apply</button>
+        <a class="reset-link" href="{% url 'menu_list' %}">Clear</a>
+    </div>
+</form>
+
+<div class="section-title"><h2>Food items</h2><span>{{ dishes|length }} item{{ dishes|length|pluralize }}</span></div>
+{% if dishes %}
+<div class="dish-grid">
+    {% for dish in dishes %}
+    <article class="dish-card">
+        <div class="dish-card-top">
+            <span class="food-symbol {% if dish.category == 'VEG' %}veg{% else %}nonveg{% endif %}"><span></span></span>
+            <span class="category-label">{{ dish.get_category_display }}</span>
+            <span class="availability {% if dish.is_available %}is-available{% else %}is-unavailable{% endif %}">
+                {% if dish.is_available %}Available{% else %}Unavailable{% endif %}
+            </span>
+        </div>
+        <h3>{{ dish.name }}</h3>
+        <p class="description">{{ dish.description|default:"No description added." }}</p>
+        <div class="dish-card-bottom">
+            <strong class="price">₹{{ dish.price }}</strong>
+            <div class="actions">
+                <a href="{% url 'dish_update' dish.pk %}">Edit</a>
+                <a class="delete-link" href="{% url 'dish_delete' dish.pk %}">Delete</a>
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon">☕</div>
+    <h3>No dishes found</h3>
+    <p>Try changing your search or filters, or add your first dish.</p>
+    <a class="btn btn-primary" href="{% url 'dish_create' %}">Add your first dish</a>
+</div>
+{% endif %}
+{% endblock %}
