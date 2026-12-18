@@ -59,10 +59,11 @@ if os.environ.get("DATABASE_URL"):
         )
     }
 else:
+    # Vercel allows writing only to /tmp (ephemeral; resets on cold start)
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": "/tmp/db.sqlite3",
         }
     }
 
